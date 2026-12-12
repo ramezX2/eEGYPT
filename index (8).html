@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>eEGYPT</title>
+<meta name="claude:search" content="A bilingual Arabic and English web app for reporting city problems such as potholes, garbage, broken street lights, water leaks and sewage. People attach a photo and location, then follow the report status. Similar to a municipal reporting app like Balady.">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f0e9;--card:#fff;--ink:#102e3a;--mute:#5d747d;--line:#dde3e2;--hero:#102e3a;--accent:#f2b705;--soft:#f6f8f7;--shade:0 10px 30px #102e3a17;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#071419;--card:#0f252e;--ink:#eaf3f5;--mute:#9bb6bf;--line:#244550;--hero:#143a49;--soft:#0b1d25;--shade:none;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#071419;--card:#0f252e;--ink:#eaf3f5;--mute:#9bb6bf;--line:#244550;--hero:#143a49;--soft:#0b1d25;--shade:none;color-scheme:dark}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Cairo,"Segoe UI",Tahoma,sans-serif;line-height:1.6;padding-bottom:90px}
+main{max-width:1100px;margin:auto;padding:14px}
+header{position:relative;border-radius:28px;overflow:hidden;color:#fff;text-align:center;background:#102e3a;box-shadow:var(--shade)}
+header svg{display:block;width:100%;height:clamp(300px,42vw,400px)}
+.top{position:absolute;inset:0 0 auto;padding:18px 12px}
+h1{margin:0;font-size:clamp(3rem,10vw,5rem);font-weight:800;line-height:1.3;direction:ltr}
+header p{margin:0 0 12px;font-size:clamp(.95rem,3.5vw,1.3rem)}
+input,select,textarea,button{font:inherit;width:100%;padding:13px 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--soft);color:var(--ink)}
+button{cursor:pointer;font-weight:600}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.lang{display:inline-flex;gap:4px;padding:4px;border-radius:40px;background:#ffffff26}
+.lang button{width:auto;padding:2px 22px;border:0;border-radius:30px;background:transparent;color:#fff}
+.lang button[aria-pressed="true"]{background:#fff;color:#102e3a}
+section{background:var(--card);border-radius:24px;padding:22px 18px;margin-top:18px;box-shadow:var(--shade);scroll-margin-top:12px}
+h2{margin:0 0 12px;font-size:1.4rem;font-weight:800}
+label{display:block;margin:18px 0 6px;font-weight:600}
+.grid{display:grid;gap:0 18px}@media(min-width:860px){.grid{grid-template-columns:1.2fr 1fr;align-items:start}}
+.cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.cats button{padding:6px 6px 8px;font-size:.85rem;line-height:1.4}
+.cats svg{display:block;width:100%;border-radius:10px;margin-bottom:6px}
+.cats button[aria-pressed="true"]{border-color:var(--accent);background:var(--accent);color:#102e3a}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.two button{border-style:dashed;padding-block:22px}
+#sug{max-height:250px;overflow:auto}#sug button{text-align:start;border-radius:0;background:var(--card)}
+.main{margin-top:20px;background:var(--accent);border:0;color:#102e3a;font-size:1.15rem;font-weight:800;box-shadow:0 8px 20px #f2b70555}
+small{display:block;color:var(--mute);margin-top:4px}
+img{max-width:100%;max-height:240px;border-radius:14px;margin-top:10px;display:block}
+article{border:1.5px solid var(--line);border-radius:18px;padding:14px;margin-top:12px;overflow-wrap:anywhere}
+.track{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;text-align:center;font-size:.75rem;color:var(--mute);margin:12px 0}
+.track span{border-top:7px solid var(--line);border-radius:6px 6px 0 0;padding-top:4px}
+.track span.on{border-color:var(--accent);color:var(--ink);font-weight:800}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0;padding:0;list-style:none;text-align:center;counter-reset:s;font-size:.85rem;font-weight:600}
+.steps li{counter-increment:s}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:44px;height:44px;margin:0 auto 6px;border-radius:50%;background:var(--hero);color:var(--accent);font-size:1.2rem;font-weight:800}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;gap:6px;justify-content:center;padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px));background:var(--card);border-top:1px solid var(--line);box-shadow:0 -6px 20px #0001}
+nav button{max-width:180px;border:0;background:transparent;padding:8px}
+nav button:first-child{background:var(--hero);color:#fff}
+dialog{width:min(440px,94vw);border:0;border-radius:24px;padding:22px;background:var(--card);color:var(--ink)}
+dialog::backdrop{background:#000a}
+.nums a{display:flex;justify-content:space-between;padding:9px 0;color:inherit;text-decoration:none;border-bottom:1px solid var(--line)}
+html{font-size:19px}main{max-width:1300px}
+h1{font-size:clamp(4rem,17vw,9rem);text-shadow:0 4px 24px #000a}header p{font-size:clamp(1.2rem,5vw,2rem);font-weight:800;text-shadow:0 2px 12px #000}
+header{min-height:max(520px,78vh);display:flex}header>svg{position:absolute;inset:0;height:100%}
+header>img.real{position:absolute;inset:0;width:100%;height:100%;max-height:none;margin:0;border-radius:0;object-fit:cover}
+header>img.real~.top{background:linear-gradient(#000a,#0000);padding-bottom:80px}
+h2{font-size:1.8rem}section{padding:28px 20px}
+.cats{grid-template-columns:repeat(2,1fr);gap:12px}.cats button{font-size:1.05rem;font-weight:800}
+.pic{display:block;position:relative;aspect-ratio:4/3;overflow:hidden;border-radius:12px;margin-bottom:8px}
+.pic svg{height:100%;margin:0}.pic img{position:absolute;inset:0;width:100%;height:100%;max-height:none;margin:0;object-fit:cover}
+input,select,textarea,button{padding:17px 16px}.lang button{padding:6px 30px}.main{font-size:1.5rem;padding:20px}
+nav button{max-width:240px;padding:12px 6px}body{padding-bottom:110px}
+footer{margin-top:18px;font-size:.75rem;color:var(--mute);text-align:center}footer a{color:inherit;margin:0 6px}
+#auth{display:none;max-width:520px;margin-inline:auto}body.out #auth{display:block}
+body.out section:not(#auth),body.out .grid,body.out nav,body.out footer{display:none}
+body.out header{min-height:360px}
+</style>
+</head>
+<body>
+<main>
+<header><svg viewBox="0 0 800 400" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#0b2233"/><stop offset=".55" stop-color="#1f5566"/><stop offset="1" stop-color="#e98a4a"/></linearGradient><linearGradient id="nile" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#2b7f91"/><stop offset="1" stop-color="#0b2b38"/></linearGradient></defs>
+<rect width="800" height="400" fill="url(#sky)"/><g fill="#fff" opacity=".6"><circle cx="0" cy="8" r="1.0"/><circle cx="137" cy="61" r="1.5"/><circle cx="274" cy="114" r="2.0"/><circle cx="411" cy="37" r="1.0"/><circle cx="548" cy="90" r="1.5"/><circle cx="685" cy="13" r="2.0"/><circle cx="22" cy="66" r="1.0"/><circle cx="159" cy="119" r="1.5"/><circle cx="296" cy="42" r="2.0"/><circle cx="433" cy="95" r="1.0"/><circle cx="570" cy="18" r="1.5"/><circle cx="707" cy="71" r="2.0"/><circle cx="44" cy="124" r="1.0"/><circle cx="181" cy="47" r="1.5"/><circle cx="318" cy="100" r="2.0"/><circle cx="455" cy="23" r="1.0"/><circle cx="592" cy="76" r="1.5"/><circle cx="729" cy="129" r="2.0"/><circle cx="66" cy="52" r="1.0"/><circle cx="203" cy="105" r="1.5"/><circle cx="340" cy="28" r="2.0"/><circle cx="477" cy="81" r="1.0"/><circle cx="614" cy="134" r="1.5"/><circle cx="751" cy="57" r="2.0"/><circle cx="88" cy="110" r="1.0"/><circle cx="225" cy="33" r="1.5"/><circle cx="362" cy="86" r="2.0"/><circle cx="499" cy="9" r="1.0"/><circle cx="636" cy="62" r="1.5"/><circle cx="773" cy="115" r="2.0"/><circle cx="110" cy="38" r="1.0"/><circle cx="247" cy="91" r="1.5"/><circle cx="384" cy="14" r="2.0"/><circle cx="521" cy="67" r="1.0"/></g><circle cx="400" cy="335" r="70" fill="#f7c34a"/>
+<path d="M40 340L170 215l130 125zM225 340l80-82 82 82z" fill="#d6a357"/><path d="M170 215l130 125H185zM305 258l82 82h-70z" fill="#9c6f35"/>
+<path d="M480 340v-70h50v70zm55 0v-105l12-22 12 22v105zm40 0v-55h70v55zm80 0v-80h35v80zm45 0v-60h55v60z" fill="#0d2a36"/><g fill="#f7c34a" opacity=".8"><rect x="494" y="282" width="6" height="8"/><rect x="494" y="300" width="6" height="8"/><rect x="494" y="318" width="6" height="8"/><rect x="510" y="282" width="6" height="8"/><rect x="510" y="300" width="6" height="8"/><rect x="510" y="318" width="6" height="8"/><rect x="546" y="282" width="6" height="8"/><rect x="546" y="300" width="6" height="8"/><rect x="546" y="318" width="6" height="8"/><rect x="562" y="282" width="6" height="8"/><rect x="562" y="300" width="6" height="8"/><rect x="562" y="318" width="6" height="8"/><rect x="612" y="282" width="6" height="8"/><rect x="612" y="300" width="6" height="8"/><rect x="612" y="318" width="6" height="8"/><rect x="628" y="282" width="6" height="8"/><rect x="628" y="300" width="6" height="8"/><rect x="628" y="318" width="6" height="8"/><rect x="668" y="282" width="6" height="8"/><rect x="668" y="300" width="6" height="8"/><rect x="668" y="318" width="6" height="8"/><rect x="720" y="282" width="6" height="8"/><rect x="720" y="300" width="6" height="8"/><rect x="720" y="318" width="6" height="8"/><rect x="736" y="282" width="6" height="8"/><rect x="736" y="300" width="6" height="8"/><rect x="736" y="318" width="6" height="8"/></g>
+<path d="M0 340h800v60H0z" fill="url(#nile)"/><path d="M350 350h100m-80 12h60m-45 12h30M60 370h90m520-8h80" stroke="#f7c34a" stroke-width="3" opacity=".7"/>
+<path d="M555 362h90l-16 16h-60zM595 358v-74l42 66z" fill="#fff"/></svg><img class="real" alt="" src="https://commons.wikimedia.org/wiki/Special:FilePath/All_Gizah_Pyramids.jpg?width=1920" onerror="this.remove()"><div class="top"><h1>eEGYPT</h1><p data-t="tag"></p>
+ <div class="lang"><button id="ar" lang="ar">عربي</button><button id="en" lang="en">English</button></div></div></header>
+<section id="auth"><h2 data-t="acc"></h2>
+<div id="nameBox"><label for="uname" data-t="uname"></label><input id="uname" autocomplete="name"></div>
+<label for="phone" data-t="phone"></label><input id="phone" type="tel" dir="ltr" autocomplete="tel">
+<label for="pass" data-t="pass"></label><input id="pass" type="password" dir="ltr">
+<button class="main" id="enter" data-t="enter"></button><small id="amsg" role="status"></small>
+<button id="mode" style="margin-top:12px"></button><small data-t="local"></small></section>
+<section><h2 id="hello"></h2><button id="out" data-t="out"></button></section>
+<section><h2 data-t="how"></h2><ol class="steps" id="steps"></ol></section>
+<div class="grid">
+<section id="report">
+ <h2 data-t="new"></h2>
+ <label for="type" data-t="type"></label>
+ <select id="type" hidden></select><div class="cats" id="cats"></div>
+ <label for="desc" data-t="desc"></label>
+ <textarea id="desc" rows="3"></textarea>
+ <label for="photo" data-t="photo"></label>
+ <div class="two"><button id="bCam" data-t="cam"></button><button id="bGal" data-t="gal"></button></div>
+ <input id="cam" type="file" accept="image/*" capture="environment" hidden><input id="photo" type="file" accept="image/*" hidden>
+ <img id="preview" alt="" hidden><small id="ai" role="status"></small>
+ <label for="addr" data-t="addr"></label>
+ <input id="addr" autocomplete="off"><div id="sug"></div>
+ <button id="gps" data-t="gps" style="margin-top:6px"></button>
+ <small id="gpsMsg" role="status"></small><a id="mapLink" target="_blank" rel="noopener" data-t="open" style="color:inherit" hidden></a>
+ <button class="main" id="send" data-t="send"></button>
+ <small id="msg" role="status"></small>
+</section>
+<section id="track">
+ <h2 data-t="mine"></h2>
+ <input id="search" inputmode="numeric">
+ <small id="stats"></small><div id="list"></div>
+</section>
+</div>
+<footer dir="ltr">Photos, Wikimedia Commons (author and license at each link): <a target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:All_Gizah_Pyramids.jpg">Pyramids</a><a target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:Cairo_Garbage_City.jpg">Garbage</a><a target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:Newport_Whitepit_Lane_pot_hole.JPG">Pothole</a><a target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:Water_main_burst_in_Herne_Hill_causing_widespread_damage_-_2013-08-07.jpg">Water</a><a target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:Sewage_overflow.jpg">Sewage</a></footer></main>
+<nav><button id="goNew" data-t="new"></button><button id="goMine" data-t="mine"></button><button id="help" data-t="help"></button></nav>
+<dialog id="dlg"><h2 data-t="help"></h2><div class="nums" id="nums"></div>
+<label for="sm" data-t="smsg"></label><textarea id="sm" rows="3"></textarea>
+<button class="main" id="ssend" data-t="ssend"></button><small id="smsgOut" role="status"></small>
+<button id="close" data-t="close" style="margin-top:8px"></button></dialog>
+<script>
+const T={
+ar:{acc:"حسابك",uname:"الاسم",phone:"رقم الموبايل",pass:"كلمة السر",enter:"دخول",create:"إنشاء الحساب",toNew:"معندكش حساب؟ سجل",toOld:"عندك حساب؟ ادخل",out:"تسجيل الخروج",hello:"أهلًا ",local:"نسخة تجريبية: الحساب محفوظ على الجهاز ده بس.",bad:"اكتب رقم موبايل صحيح (11 رقم) وكلمة سر 6 حروف على الأقل.",noname:"اكتب اسمك.",exists:"الرقم ده متسجل. ادخل بيه.",wrong:"الرقم أو كلمة السر غلط.",checking:"جاري فحص الصورة… أول مرة بتاخد وقت لتحميل النموذج.",okPic:"الصورة مناسبة لنوع المشكلة ✅",badPic:"الصورة غير صحيحة ❌ مش باين فيها المشكلة اللي اخترتها. غير الصورة أو نوع المشكلة.",noCheck:"تعذر فحص الصورة، هتتبعت من غير تحقق.",open:"شوف مكانك على الخريطة",denied:"إذن الموقع مرفوض أو محجوب. اسمح للمتصفح بالموقع وحاول تاني، أو اكتب العنوان.",off:"خدمة الموقع مش متاحة. شغّل الـ GPS وحاول تاني.",slow:"تحديد الموقع أخد وقت طويل. حاول تاني في مكان مفتوح.",how:"إزاي بيشتغل",steps:["صور المشكلة","حدد المكان","ابعت البلاغ","تابع الحالة"],cam:"📷 صور بالكاميرا",gal:"🖼️ من المعرض",help:"الدعم",smsg:"عندك مشكلة في الموقع؟ اكتبها هنا",ssend:"حفظ الرسالة",close:"إغلاق",ssaved:"اتحفظت على جهازك. النسخة التجريبية لسه مش متوصلة بفريق دعم.",sempty:"اكتب رسالتك الأول.",sfail:"المتصفح ما حفظش الرسالة.",stats:["بلاغاتك: ","اتحل منها: "],nums:["الشكاوى الحكومية","النجدة","الإسعاف","المطافئ","الكهرباء","مياه الشرب","الصرف الصحي","الغاز"],tag:"مدينتك. صوتك. تأثيرك.",new:"بلاغ جديد",type:"نوع المشكلة",desc:"وصف المشكلة",photo:"صورة المشكلة",addr:"العنوان أو علامة مميزة",gps:"حدد موقعي الحالي",send:"إرسال البلاغ",mine:"متابعة بلاغاتي",search:"ابحث برقم البلاغ",types:["تراكم القمامة","عمود إنارة معطل","حفرة أو تلف في الطريق","تسريب مياه","مشكلة صرف صحي"],st:["تم الاستلام","قيد المراجعة","جاري الإصلاح","تم الحل"],need:"اكتب العنوان أو حدد موقعك علشان نعرف مكان المشكلة.",sent:"تم إرسال البلاغ. رقمه ",empty:"مفيش بلاغات لسه. ابعت أول بلاغ من فوق.",none:"مفيش بلاغ بالرقم ده.",wait:"جاري تحديد الموقع…",got:"تم تحديد الموقع: ",fail:"تعذر تحديد الموقع. اكتب العنوان بدلًا منه.",map:"الإحداثيات",next:"تجربة: انقل للحالة التالية",nosave:"المتصفح لم يحفظ البلاغ، وهيختفي لو قفلت الصفحة."},
+en:{acc:"Your account",uname:"Name",phone:"Mobile number",pass:"Password",enter:"Log in",create:"Create account",toNew:"No account? Sign up",toOld:"Have an account? Log in",out:"Log out",hello:"Hello ",local:"Demo: the account is saved on this device only.",bad:"Enter an 11-digit mobile number and a password of 6+ characters.",noname:"Enter your name.",exists:"This number is already registered. Log in.",wrong:"Wrong number or password.",checking:"Checking the photo… the first time takes longer to load the model.",okPic:"The photo matches the problem type ✅",badPic:"Wrong photo ❌ It doesn’t show the problem you chose. Change the photo or the type.",noCheck:"Couldn’t check the photo. It will be sent unverified.",open:"See your location on the map",denied:"Location permission is blocked. Allow it in your browser and try again, or type the address.",off:"Location isn’t available. Turn on GPS and try again.",slow:"Finding your location took too long. Try again outdoors.",how:"How it works",steps:["Photograph the problem","Choose the place","Send the report","Follow its status"],cam:"📷 Take a photo",gal:"🖼️ From gallery",help:"Support",smsg:"Trouble with the site? Describe it here",ssend:"Save message",close:"Close",ssaved:"Saved on your device. This demo isn’t connected to a support team yet.",sempty:"Write your message first.",sfail:"Your browser didn’t save the message.",stats:["Your reports: ","Resolved: "],nums:["Government complaints","Police","Ambulance","Fire","Electricity","Drinking water","Sewage","Gas"],tag:"Your City. Your Voice. Your Impact.",new:"New report",type:"Problem type",desc:"Describe the problem",photo:"Photo of the problem",addr:"Address or landmark",gps:"Use my current location",send:"Send report",mine:"Track my reports",search:"Search by report number",types:["Piled-up garbage","Broken street light","Pothole or road damage","Water leak","Sewage problem"],st:["Received","In review","Being fixed","Resolved"],need:"Add an address or use your location so the problem can be found.",sent:"Report sent. Its number is ",empty:"No reports yet. Send your first one above.",none:"No report with that number.",wait:"Finding your location…",got:"Location found: ",fail:"Couldn’t get your location. Type the address instead.",map:"Coordinates",next:"Demo: move to next status",nosave:"Your browser didn’t save this report. It will be lost when you close the page."}};
+const $=id=>document.getElementById(id);
+let lang="ar",reports=[],coords="",photo="";
+try{lang=localStorage.getItem("lang")||"ar";reports=JSON.parse(localStorage.getItem("reports"))||[]}catch(e){}
+function save(){try{localStorage.setItem("reports",JSON.stringify(reports));return true}catch(e){return false}}
+function el(tag,text,parent){const e=document.createElement(tag);e.textContent=text;parent.append(e);return e}
+const DB={"g":{"1":["القاهرة","Cairo"],"2":["الجيزة","Giza"],"3":["الأسكندرية","Alexandria"],"4":["الدقهلية","Dakahlia"],"5":["البحر الأحمر","Red Sea"],"6":["البحيرة","Beheira"],"7":["الفيوم","Fayoum"],"8":["الغربية","Gharbiya"],"9":["الإسماعلية","Ismailia"],"10":["المنوفية","Menofia"],"11":["المنيا","Minya"],"12":["القليوبية","Qaliubiya"],"13":["الوادي الجديد","New Valley"],"14":["السويس","Suez"],"15":["اسوان","Aswan"],"16":["اسيوط","Assiut"],"17":["بني سويف","Beni Suef"],"18":["بورسعيد","Port Said"],"19":["دمياط","Damietta"],"20":["الشرقية","Sharkia"],"21":["جنوب سيناء","South Sinai"],"22":["كفر الشيخ","Kafr Al sheikh"],"23":["مطروح","Matrouh"],"24":["الأقصر","Luxor"],"25":["قنا","Qena"],"26":["شمال سيناء","North Sinai"],"27":["سوهاج","Sohag"]},"p":[["القاهرة","Cairo","1"],["الجيزة","Giza","2"],["الأسكندرية","Alexandria","3"],["الدقهلية","Dakahlia","4"],["البحر الأحمر","Red Sea","5"],["البحيرة","Beheira","6"],["الفيوم","Fayoum","7"],["الغربية","Gharbiya","8"],["الإسماعلية","Ismailia","9"],["المنوفية","Menofia","10"],["المنيا","Minya","11"],["القليوبية","Qaliubiya","12"],["الوادي الجديد","New Valley","13"],["السويس","Suez","14"],["اسوان","Aswan","15"],["اسيوط","Assiut","16"],["بني سويف","Beni Suef","17"],["بورسعيد","Port Said","18"],["دمياط","Damietta","19"],["الشرقية","Sharkia","20"],["جنوب سيناء","South Sinai","21"],["كفر الشيخ","Kafr Al sheikh","22"],["مطروح","Matrouh","23"],["الأقصر","Luxor","24"],["قنا","Qena","25"],["شمال سيناء","North Sinai","26"],["سوهاج","Sohag","27"],["15 مايو","15 May","1"],["الازبكية","Al Azbakeyah","1"],["البساتين","Al Basatin","1"],["التبين","Tebin","1"],["الخليفة","El-Khalifa","1"],["الدراسة","El darrasa","1"],["الدرب الاحمر","Aldarb Alahmar","1"],["الزاوية الحمراء","Zawya al-Hamra","1"],["الزيتون","El-Zaytoun","1"],["الساحل","Sahel","1"],["السلام","El Salam","1"],["السيدة زينب","Sayeda Zeinab","1"],["الشرابية","El Sharabeya","1"],["مدينة الشروق","Shorouk","1"],["الظاهر","El Daher","1"],["العتبة","Ataba","1"],["القاهرة الجديدة","New Cairo","1"],["المرج","El Marg","1"],["عزبة النخل","Ezbet el Nakhl","1"],["المطرية","Matareya","1"],["المعادى","Maadi","1"],["المعصرة","Maasara","1"],["المقطم","Mokattam","1"],["المنيل","Manyal","1"],["الموسكى","Mosky","1"],["النزهة","Nozha","1"],["الوايلى","Waily","1"],["باب الشعرية","Bab al-Shereia","1"],["بولاق","Bolaq","1"],["جاردن سيتى","Garden City","1"],["حدائق القبة","Hadayek El-Kobba","1"],["حلوان","Helwan","1"],["دار السلام","Dar Al Salam","1"],["شبرا","Shubra","1"],["طره","Tura","1"],["عابدين","Abdeen","1"],["عباسية","Abaseya","1"],["عين شمس","Ain Shams","1"],["مدينة نصر","Nasr City","1"],["مصر الجديدة","New Heliopolis","1"],["مصر القديمة","Masr Al Qadima","1"],["منشية ناصر","Mansheya Nasir","1"],["مدينة بدر","Badr City","1"],["مدينة العبور","Obour City","1"],["وسط البلد","Cairo Downtown","1"],["الزمالك","Zamalek","1"],["قصر النيل","Kasr El Nile","1"],["الرحاب","Rehab","1"],["القطامية","Katameya","1"],["مدينتي","Madinty","1"],["روض الفرج","Rod Alfarag","1"],["شيراتون","Sheraton","1"],["الجمالية","El-Gamaleya","1"],["العاشر من رمضان","10th of Ramadan City","1"],["الحلمية","Helmeyat Alzaytoun","1"],["النزهة الجديدة","New Nozha","1"],["العاصمة الإدارية","Capital New","1"],["الجيزة","Giza","2"],["السادس من أكتوبر","Sixth of October","2"],["الشيخ زايد","Cheikh Zayed","2"],["الحوامدية","Hawamdiyah","2"],["البدرشين","Al Badrasheen","2"],["الصف","Saf","2"],["أطفيح","Atfih","2"],["العياط","Al Ayat","2"],["الباويطي","Al-Bawaiti","2"],["منشأة القناطر","ManshiyetAl Qanater","2"],["أوسيم","Oaseem","2"],["كرداسة","Kerdasa","2"],["أبو النمرس","Abu Nomros","2"],["كفر غطاطي","Kafr Ghati","2"],["منشأة البكاري","Manshiyet Al Bakari","2"],["الدقى","Dokki","2"],["العجوزة","Agouza","2"],["الهرم","Haram","2"],["الوراق","Warraq","2"],["امبابة","Imbaba","2"],["بولاق الدكرور","Boulaq Dakrour","2"],["الواحات البحرية","Al Wahat Al Baharia","2"],["العمرانية","Omraneya","2"],["المنيب","Moneeb","2"],["بين السرايات","Bin Alsarayat","2"],["الكيت كات","Kit Kat","2"],["المهندسين","Mohandessin","2"],["فيصل","Faisal","2"],["أبو رواش","Abu Rawash","2"],["حدائق الأهرام","Hadayek Alahram","2"],["الحرانية","Haraneya","2"],["حدائق اكتوبر","Hadayek October","2"],["صفط اللبن","Saft Allaban","2"],["القرية الذكية","Smart Village","2"],["ارض اللواء","Ard Ellwaa","2"],["ابو قير","Abu Qir","3"],["الابراهيمية","Al Ibrahimeyah","3"],["الأزاريطة","Azarita","3"],["الانفوشى","Anfoushi","3"],["الدخيلة","Dekheila","3"],["السيوف","El Soyof","3"],["العامرية","Ameria","3"],["اللبان","El Labban","3"],["المفروزة","Al Mafrouza","3"],["المنتزه","El Montaza","3"],["المنشية","Mansheya","3"],["الناصرية","Naseria","3"],["امبروزو","Ambrozo","3"],["باب شرق","Bab Sharq","3"],["برج العرب","Bourj Alarab","3"],["ستانلى","Stanley","3"],["سموحة","Smouha","3"],["سيدى بشر","Sidi Bishr","3"],["شدس","Shads","3"],["غيط العنب","Gheet Alenab","3"],["فلمينج","Fleming","3"],["فيكتوريا","Victoria","3"],["كامب شيزار","Camp Shizar","3"],["كرموز","Karmooz","3"],["محطة الرمل","Mahta Alraml","3"],["مينا البصل","Mina El-Basal","3"],["العصافرة","Asafra","3"],["العجمي","Agamy","3"],["بكوس","Bakos","3"],["بولكلي","Boulkly","3"],["كليوباترا","Cleopatra","3"],["جليم","Glim","3"],["المعمورة","Al Mamurah","3"],["المندرة","Al Mandara","3"],["محرم بك","Moharam Bek","3"],["الشاطبي","Elshatby","3"],["سيدي جابر","Sidi Gaber","3"],["الساحل الشمالي","North Coast/sahel","3"],["الحضرة","Alhadra","3"],["العطارين","Alattarin","3"],["سيدي كرير","Sidi Kerir","3"],["الجمرك","Elgomrok","3"],["المكس","Al Max","3"],["مارينا","Marina","3"],["المنصورة","Mansoura","4"],["طلخا","Talkha","4"],["ميت غمر","Mitt Ghamr","4"],["دكرنس","Dekernes","4"],["أجا","Aga","4"],["منية النصر","Menia El Nasr","4"],["السنبلاوين","Sinbillawin","4"],["الكردي","El Kurdi","4"],["بني عبيد","Bani Ubaid","4"],["المنزلة","Al Manzala","4"],["تمي الأمديد","tami al'amdid","4"],["الجمالية","aljamalia","4"],["شربين","Sherbin","4"],["المطرية","Mataria","4"],["بلقاس","Belqas","4"],["ميت سلسيل","Meet Salsil","4"],["جمصة","Gamasa","4"],["محلة دمنة","Mahalat Damana","4"],["نبروه","Nabroh","4"],["الغردقة","Hurghada","5"],["رأس غارب","Ras Ghareb","5"],["سفاجا","Safaga","5"],["القصير","El Qusiar","5"],["مرسى علم","Marsa Alam","5"],["الشلاتين","Shalatin","5"],["حلايب","Halaib","5"],["الدهار","Aldahar","5"],["دمنهور","Damanhour","6"],["كفر الدوار","Kafr El Dawar","6"],["رشيد","Rashid","6"],["إدكو","Edco","6"],["أبو المطامير","Abu al-Matamir","6"],["أبو حمص","Abu Homs","6"],["الدلنجات","Delengat","6"],["المحمودية","Mahmoudiyah","6"],["الرحمانية","Rahmaniyah","6"],["إيتاي البارود","Itai Baroud","6"],["حوش عيسى","Housh Eissa","6"],["شبراخيت","Shubrakhit","6"],["كوم حمادة","Kom Hamada","6"],["بدر","Badr","6"],["وادي النطرون","Wadi Natrun","6"],["النوبارية الجديدة","New Nubaria","6"],["النوبارية","Alnoubareya","6"],["الفيوم","Fayoum","7"],["الفيوم الجديدة","Fayoum El Gedida","7"],["طامية","Tamiya","7"],["سنورس","Snores","7"],["إطسا","Etsa","7"],["إبشواي","Epschway","7"],["يوسف الصديق","Yusuf El Sediaq","7"],["الحادقة","Hadqa","7"],["اطسا","Atsa","7"],["الجامعة","Algamaa","7"],["السيالة","Sayala","7"],["طنطا","Tanta","8"],["المحلة الكبرى","Al Mahalla Al Kobra","8"],["كفر الزيات","Kafr El Zayat","8"],["زفتى","Zefta","8"],["السنطة","El Santa","8"],["قطور","Qutour","8"],["بسيون","Basion","8"],["سمنود","Samannoud","8"],["الإسماعيلية","Ismailia","9"],["فايد","Fayed","9"],["القنطرة شرق","Qantara Sharq","9"],["القنطرة غرب","Qantara Gharb","9"],["التل الكبير","El Tal El Kabier","9"],["أبو صوير","Abu Sawir","9"],["القصاصين الجديدة","Kasasien El Gedida","9"],["نفيشة","Nefesha","9"],["الشيخ زايد","Sheikh Zayed","9"],["شبين الكوم","Shbeen El Koom","10"],["مدينة السادات","Sadat City","10"],["منوف","Menouf","10"],["سرس الليان","Sars El-Layan","10"],["أشمون","Ashmon","10"],["الباجور","Al Bagor","10"],["قويسنا","Quesna","10"],["بركة السبع","Berkat El Saba","10"],["تلا","Tala","10"],["الشهداء","Al Shohada","10"],["المنيا","Minya","11"],["المنيا الجديدة","Minya El Gedida","11"],["العدوة","El Adwa","11"],["مغاغة","Magagha","11"],["بني مزار","Bani Mazar","11"],["مطاي","Mattay","11"],["سمالوط","Samalut","11"],["المدينة الفكرية","Madinat El Fekria","11"],["ملوي","Meloy","11"],["دير مواس","Deir Mawas","11"],["ابو قرقاص","Abu Qurqas","11"],["ارض سلطان","Ard Sultan","11"],["بنها","Banha","12"],["قليوب","Qalyub","12"],["شبرا الخيمة","Shubra Al Khaimah","12"],["القناطر الخيرية","Al Qanater Charity","12"],["الخانكة","Khanka","12"],["كفر شكر","Kafr Shukr","12"],["طوخ","Tukh","12"],["قها","Qaha","12"],["العبور","Obour","12"],["الخصوص","Khosous","12"],["شبين القناطر","Shibin Al Qanater","12"],["مسطرد","Mostorod","12"],["الخارجة","El Kharga","13"],["باريس","Paris","13"],["موط","Mout","13"],["الفرافرة","Farafra","13"],["بلاط","Balat","13"],["الداخلة","Dakhla","13"],["السويس","Suez","14"],["الجناين","Alganayen","14"],["عتاقة","Ataqah","14"],["العين السخنة","Ain Sokhna","14"],["فيصل","Faysal","14"],["أسوان","Aswan","15"],["أسوان الجديدة","Aswan El Gedida","15"],["دراو","Drau","15"],["كوم أمبو","Kom Ombo","15"],["نصر النوبة","Nasr Al Nuba","15"],["كلابشة","Kalabsha","15"],["إدفو","Edfu","15"],["الرديسية","Al-Radisiyah","15"],["البصيلية","Al Basilia","15"],["السباعية","Al Sibaeia","15"],["ابوسمبل السياحية","Abo Simbl Al Siyahia","15"],["مرسى علم","Marsa Alam","15"],["أسيوط","Assiut","16"],["أسيوط الجديدة","Assiut El Gedida","16"],["ديروط","Dayrout","16"],["منفلوط","Manfalut","16"],["القوصية","Qusiya","16"],["أبنوب","Abnoub","16"],["أبو تيج","Abu Tig","16"],["الغنايم","El Ghanaim","16"],["ساحل سليم","Sahel Selim","16"],["البداري","El Badari","16"],["صدفا","Sidfa","16"],["بني سويف","Bani Sweif","17"],["بني سويف الجديدة","Beni Suef El Gedida","17"],["الواسطى","Al Wasta","17"],["ناصر","Naser","17"],["إهناسيا","Ehnasia","17"],["ببا","beba","17"],["الفشن","Fashn","17"],["سمسطا","Somasta","17"],["الاباصيرى","Alabbaseri","17"],["مقبل","Mokbel","17"],["بورسعيد","PorSaid","18"],["بورفؤاد","Port Fouad","18"],["العرب","Alarab","18"],["حى الزهور","Zohour","18"],["حى الشرق","Alsharq","18"],["حى الضواحى","Aldawahi","18"],["حى المناخ","Almanakh","18"],["حى مبارك","Mubarak","18"],["دمياط","Damietta","19"],["دمياط الجديدة","New Damietta","19"],["رأس البر","Ras El Bar","19"],["فارسكور","Faraskour","19"],["الزرقا","Zarqa","19"],["السرو","alsaru","19"],["الروضة","alruwda","19"],["كفر البطيخ","Kafr El-Batikh","19"],["عزبة البرج","Azbet Al Burg","19"],["ميت أبو غالب","Meet Abou Ghalib","19"],["كفر سعد","Kafr Saad","19"],["الزقازيق","Zagazig","20"],["العاشر من رمضان","Al Ashr Men Ramadan","20"],["منيا القمح","Minya Al Qamh","20"],["بلبيس","Belbeis","20"],["مشتول السوق","Mashtoul El Souq","20"],["القنايات","Qenaiat","20"],["أبو حماد","Abu Hammad","20"],["القرين","El Qurain","20"],["ههيا","Hehia","20"],["أبو كبير","Abu Kabir","20"],["فاقوس","Faccus","20"],["الصالحية الجديدة","El Salihia El Gedida","20"],["الإبراهيمية","Al Ibrahimiyah","20"],["ديرب نجم","Deirb Negm","20"],["كفر صقر","Kafr Saqr","20"],["أولاد صقر","Awlad Saqr","20"],["الحسينية","Husseiniya","20"],["صان الحجر القبلية","san alhajar alqablia","20"],["منشأة أبو عمر","Manshayat Abu Omar","20"],["الطور","Al Toor","21"],["شرم الشيخ","Sharm El-Shaikh","21"],["دهب","Dahab","21"],["نويبع","Nuweiba","21"],["طابا","Taba","21"],["سانت كاترين","Saint Catherine","21"],["أبو رديس","Abu Redis","21"],["أبو زنيمة","Abu Zenaima","21"],["رأس سدر","Ras Sidr","21"],["كفر الشيخ","Kafr El Sheikh","22"],["وسط البلد كفر الشيخ","Kafr El Sheikh Downtown","22"],["دسوق","Desouq","22"],["فوه","Fooh","22"],["مطوبس","Metobas","22"],["برج البرلس","Burg Al Burullus","22"],["بلطيم","Baltim","22"],["مصيف بلطيم","Masief Baltim","22"],["الحامول","Hamol","22"],["بيلا","Bella","22"],["الرياض","Riyadh","22"],["سيدي سالم","Sidi Salm","22"],["قلين","Qellen","22"],["سيدي غازي","Sidi Ghazi","22"],["مرسى مطروح","Marsa Matrouh","23"],["الحمام","El Hamam","23"],["العلمين","Alamein","23"],["الضبعة","Dabaa","23"],["النجيلة","Al-Nagila","23"],["سيدي براني","Sidi Brani","23"],["السلوم","Salloum","23"],["سيوة","Siwa","23"],["مارينا","Marina","23"],["الساحل الشمالى","North Coast","23"],["الأقصر","Luxor","24"],["الأقصر الجديدة","New Luxor","24"],["إسنا","Esna","24"],["طيبة الجديدة","New Tiba","24"],["الزينية","Al ziynia","24"],["البياضية","Al Bayadieh","24"],["القرنة","Al Qarna","24"],["أرمنت","Armant","24"],["الطود","Al Tud","24"],["قنا","Qena","25"],["قنا الجديدة","New Qena","25"],["ابو طشت","Abu Tesht","25"],["نجع حمادي","Nag Hammadi","25"],["دشنا","Deshna","25"],["الوقف","Alwaqf","25"],["قفط","Qaft","25"],["نقادة","Naqada","25"],["فرشوط","Farshout","25"],["قوص","Quos","25"],["العريش","Arish","26"],["الشيخ زويد","Sheikh Zowaid","26"],["نخل","Nakhl","26"],["رفح","Rafah","26"],["بئر العبد","Bir al-Abed","26"],["الحسنة","Al Hasana","26"],["سوهاج","Sohag","27"],["سوهاج الجديدة","Sohag El Gedida","27"],["أخميم","Akhmeem","27"],["أخميم الجديدة","Akhmim El Gedida","27"],["البلينا","Albalina","27"],["المراغة","El Maragha","27"],["المنشأة","almunsha'a","27"],["دار السلام","Dar AISalaam","27"],["جرجا","Gerga","27"],["جهينة الغربية","Jahina Al Gharbia","27"],["ساقلته","Saqilatuh","27"],["طما","Tama","27"],["طهطا","Tahta","27"],["الكوثر","Alkawthar","27"]]};
+function pic(bg,d){return '<svg viewBox="0 0 80 50" aria-hidden="true"><rect width="80" height="50" fill="'+bg+'"/>'+d+'</svg>'}
+const PICS=[pic("#bfe3d0",'<path d="M27 18h26l-3 27H30z" fill="#2f7d5b"/><path d="M24 13h32v4H24zM35 9h10v4H35z" fill="#17483a"/><circle cx="64" cy="41" r="7" fill="#555"/>'),
+pic("#14283f",'<path d="M38 12h4v38h-4zM38 12h16v4H38z" fill="#9aa"/><path d="M52 16L40 46h28z" fill="#f2b705" opacity=".4"/><circle cx="53" cy="17" r="4" fill="#f2b705"/>'),
+pic("#9fd0e8",'<path d="M0 22h80v28H0z" fill="#555c60"/><ellipse cx="42" cy="36" rx="22" ry="9" fill="#1c1c1c"/><path d="M4 27h12m56 0h8" stroke="#fff" stroke-width="3"/>'),
+pic("#dceff7",'<path d="M0 10h46v10H0z" fill="#777"/><path d="M38 20q-8 12 0 14t0-14M50 28q-5 8 0 9t0-9" fill="#1787c9"/><ellipse cx="42" cy="44" rx="26" ry="5" fill="#1787c9"/>'),
+pic("#e8dcc4",'<path d="M0 30q20-8 40 0t40 0v20H0z" fill="#6b7a3a"/><ellipse cx="40" cy="28" rx="18" ry="7" fill="#444"/><path d="M28 28h24M32 24h16M32 32h16" stroke="#999" stroke-width="2"/>')];
+const PHOTOS=["Cairo_Garbage_City.jpg","","Newport_Whitepit_Lane_pot_hole.JPG","Water_main_burst_in_Herne_Hill_causing_widespread_damage_-_2013-08-07.jpg","Sewage_overflow.jpg"];
+const norm=s=>s.toLowerCase().replace(/[\u064B-\u0652]/g,"").replace(/[أإآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").trim();
+function suggest(){
+ const q=norm($("addr").value),box=$("sug");box.textContent="";if(q.length<2)return;
+ const k=lang=="ar"?0:1;
+ DB.p.map(p=>{const a=norm(p[0]),e=norm(p[1]);return[p,a.startsWith(q)||e.startsWith(q)?0:a.includes(q)||e.includes(q)?1:2]})
+ .filter(x=>x[1]<2).sort((a,b)=>a[1]-b[1]).slice(0,8).forEach(([p])=>{
+  const name=p[k]+(lang=="ar"?"، ":", ")+DB.g[p[2]][k];
+  el("button",name,box).onclick=()=>{$("addr").value=name+(lang=="ar"?" - ":" - ");box.textContent="";$("addr").focus()};
+ });
+}
+function list(){
+ const t=T[lang],q=$("search").value.trim(),box=$("list");box.textContent="";
+ const mine=reports.filter(r=>me&&r.user==me.phone),found=mine.filter(r=>String(r.id).includes(q));
+ $("stats").textContent=t.stats[0]+mine.length+" | "+t.stats[1]+mine.filter(r=>r.status==3).length;
+ if(!found.length)el("small",mine.length?t.none:t.empty,box);
+ found.forEach(r=>{
+  const a=el("article","",box);
+  el("strong",t.types[r.type]+" #"+r.id,a);
+  el("small",new Date(r.date).toLocaleDateString(lang=="ar"?"ar-EG":"en-GB"),a);
+  if(r.desc)el("div",r.desc,a).dir="auto";
+  if(r.addr)el("div",r.addr,a).dir="auto";
+  if(r.coords)el("small",t.map+": "+r.coords,a);
+  if(r.photo)el("img","",a).src=r.photo;
+  const tr=el("div","",a);tr.className="track";
+  t.st.forEach((s,i)=>{const x=el("span",s,tr);if(i<=r.status)x.className="on"});
+ });
+}
+function cats(){
+ const box=$("cats");box.textContent="";
+ T[lang].types.forEach((x,i)=>{const b=el("button","",box);b.innerHTML='<span class="pic">'+PICS[i]+(PHOTOS[i]?'<img alt="" src="https://commons.wikimedia.org/wiki/Special:FilePath/'+PHOTOS[i]+'?width=800" onerror="this.remove()">':"")+'</span>';el("span",x,b);b.setAttribute("aria-pressed",i==$("type").selectedIndex);b.onclick=()=>{$("type").selectedIndex=i;cats();check()}});
+}
+function setLang(l){
+ lang=T[l]?l:"ar";const t=T[lang];
+ document.documentElement.lang=lang;document.documentElement.dir=lang=="ar"?"rtl":"ltr";
+ document.querySelectorAll("[data-t]").forEach(e=>e.textContent=t[e.dataset.t]);
+ const i=$("type").selectedIndex;$("type").textContent="";t.types.forEach(x=>el("option",x,$("type")));$("type").selectedIndex=Math.max(i,0);
+ $("search").placeholder=t.search;$("search").setAttribute("aria-label",t.search);
+ $("ar").setAttribute("aria-pressed",lang=="ar");$("en").setAttribute("aria-pressed",lang=="en");
+ $("msg").textContent=$("gpsMsg").textContent=$("smsgOut").textContent=$("sug").textContent="";
+ cats();
+ $("steps").textContent="";t.steps.forEach(s=>el("li",s,$("steps")));
+ $("nums").textContent="";["16528","122","123","180","121","125","175","129"].forEach((n,i)=>{const a=el("a","",$("nums"));a.href="tel:"+n;el("span",t.nums[i],a);el("b",n,a)});
+ try{localStorage.setItem("lang",lang)}catch(e){}
+ auth();list();
+}
+$("ar").onclick=()=>setLang("ar");$("en").onclick=()=>setLang("en");
+$("search").oninput=list;
+$("bCam").onclick=()=>$("cam").click();$("bGal").onclick=()=>$("photo").click();
+$("cam").onchange=$("photo").onchange=ev=>{
+ const f=ev.target.files[0];photo="";$("preview").hidden=true;$("ai").textContent="";if(!f)return;
+ const r=new FileReader();
+ r.onload=()=>{const im=new Image();im.onload=()=>{
+  const k=Math.min(1,800/Math.max(im.width,im.height)),c=document.createElement("canvas");
+  c.width=im.width*k;c.height=im.height*k;c.getContext("2d").drawImage(im,0,0,c.width,c.height);
+  photo=c.toDataURL("image/jpeg",.7);$("preview").src=photo;$("preview").hidden=false;check();
+ };im.src=r.result};
+ r.readAsDataURL(f);
+};
+$("gps").onclick=()=>{
+ const m=$("gpsMsg"),fail=e=>m.textContent=T[lang][!e?"fail":e.code==1?"denied":e.code==3?"slow":"off"];
+ if(!navigator.geolocation)return fail();
+ m.textContent=T[lang].wait;$("mapLink").hidden=true;
+ navigator.geolocation.getCurrentPosition(p=>{coords=p.coords.latitude.toFixed(5)+", "+p.coords.longitude.toFixed(5);m.textContent=T[lang].got+coords;$("mapLink").href="https://www.google.com/maps?q="+coords.replace(" ","");$("mapLink").hidden=false},fail,{enableHighAccuracy:true,timeout:20000});
+};
+$("send").onclick=async()=>{
+ $("send").disabled=true;const good=await check();$("send").disabled=false;
+ if(good===false){$("msg").textContent=T[lang].badPic;return}
+ const addr=$("addr").value.trim();
+ if(!addr&&!coords){$("msg").textContent=T[lang].need;return}
+ const r={user:me.phone,id:Date.now()%1000000,type:$("type").selectedIndex,desc:$("desc").value.trim(),addr,coords,photo,status:0,date:Date.now()};
+ reports.unshift(r);const ok=save();
+ $("desc").value=$("addr").value=$("photo").value=$("cam").value=$("sug").textContent=$("gpsMsg").textContent="";coords=photo="";$("ai").textContent="";$("preview").hidden=$("mapLink").hidden=true;
+ $("msg").textContent=T[lang].sent+r.id+(ok?"":" — "+T[lang].nosave);list();
+};
+$("addr").oninput=suggest;
+$("goNew").onclick=()=>$("report").scrollIntoView();$("goMine").onclick=()=>$("track").scrollIntoView();
+$("help").onclick=()=>$("dlg").showModal();$("close").onclick=()=>$("dlg").close();
+$("ssend").onclick=()=>{const t=T[lang],v=$("sm").value.trim();if(!v){$("smsgOut").textContent=t.sempty;return}
+ try{localStorage.setItem("support",v);$("sm").value="";$("smsgOut").textContent=t.ssaved}catch(e){$("smsgOut").textContent=t.sfail}};
+let me=null,signup=false,users={},model;
+try{users=JSON.parse(localStorage.getItem("users"))||{};me=users[localStorage.getItem("me")]||null}catch(e){}
+reports.forEach(r=>r.status=0);save();
+function auth(){
+ const t=T[lang];document.body.classList.toggle("out",!me);
+ $("nameBox").hidden=!signup;$("enter").textContent=signup?t.create:t.enter;$("mode").textContent=signup?t.toOld:t.toNew;
+ $("hello").textContent=me?t.hello+me.name:"";$("amsg").textContent=$("ai").textContent="";
+}
+$("mode").onclick=()=>{signup=!signup;auth()};
+$("out").onclick=()=>{me=null;try{localStorage.removeItem("me")}catch(e){}auth();list()};
+$("enter").onclick=async()=>{
+ const t=T[lang],phone=$("phone").value.trim(),pass=$("pass").value,name=$("uname").value.trim(),say=m=>$("amsg").textContent=m;
+ if(!/^01[0-9]{9}$/.test(phone)||pass.length<6)return say(t.bad);
+ const bytes=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(phone+pass));
+ const hash=Array.from(new Uint8Array(bytes),b=>b.toString(16).padStart(2,"0")).join("");
+ if(signup){if(!name)return say(t.noname);if(users[phone])return say(t.exists);users[phone]={phone,name,hash}}
+ else if(!users[phone]||users[phone].hash!==hash)return say(t.wrong);
+ me=users[phone];reports.forEach(r=>r.user=r.user||phone);save();
+ try{localStorage.setItem("users",JSON.stringify(users));localStorage.setItem("me",phone)}catch(e){}
+ $("pass").value="";auth();list();
+};
+const WANT=["a pile of garbage and trash in the street","a broken street light pole","a pothole or damaged asphalt road","water leaking from a broken pipe onto the street","sewage water overflowing in the street"];
+const OTHER=["a photo of a person","a selfie of a face","an indoor room","a plate of food","an animal","a car","a screenshot or document","a clean intact road","buildings and landmarks"];
+async function check(){
+ const img=photo,i=$("type").selectedIndex,out=$("ai");
+ if(!img){out.textContent="";return null}
+ out.textContent=T[lang].checking;
+ try{
+  model=model||import("https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.7.2").then(m=>m.pipeline("zero-shot-image-classification","Xenova/clip-vit-base-patch32",{dtype:"q8"}));
+  const res=await (await model)(img,WANT.concat(OTHER));
+  if(img!==photo||i!==$("type").selectedIndex)return check();
+  const good=res[0].label===WANT[i]&&res[0].score>.3;
+  out.textContent=T[lang][good?"okPic":"badPic"];return good;
+ }catch(e){model=null;out.textContent=T[lang].noCheck;return null}
+}
+setLang(lang);
+</script>
+</body>
+</html>
